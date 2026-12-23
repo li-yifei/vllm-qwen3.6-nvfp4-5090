@@ -3,4 +3,9 @@ services:
     volumes:
       - ${HF_CACHE}:/root/.cache/huggingface
       - ${VLLM_CACHE}:/root/.cache/vllm
-      - /home/mario/qwen-llm-compressor:/models
+      - type: bind
+        source: ${MODEL_DIR:?Set MODEL_DIR to the host directory containing your checkpoint}
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false

@@ -49,11 +49,15 @@ The OpenAI-compatible API will be available at `http://localhost:8000`.
 If you quantized the model locally and want to serve it from disk instead of the Hub:
 
 ```bash
+# Save any existing .env first. Set MODEL_DIR and MODEL_ID in the copy.
 cp .env.qwen36-local.example .env
+docker compose -f docker-compose.yml -f docker-compose.local-model.yml config --quiet
 docker compose -f docker-compose.yml -f docker-compose.local-model.yml up -d
 ```
 
-This expects the quantized model to live at `/home/mario/qwen-llm-compressor/Qwen3.6-27B-NVFP4` by default. Adjust `MODEL_ID` in the env file if your path differs.
+Set `MODEL_DIR` to the existing parent directory on the host. Compose mounts it read-only at `/models`. For example, if the checkpoint is in `/data/models/my-qwen`, use `MODEL_DIR=/data/models` and `MODEL_ID=/models/my-qwen`. The checkpoint directory should contain `config.json` and the weights.
+
+If you previously used this override, add `MODEL_DIR` to your existing `.env` before starting. Other profiles do not require it.
 
 ### Serve The HauhauCS Agent-Safe Profile
 
